@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4efe6" />
+  <meta name="description" content="A proof-of-work microsite by Ayomide Olabisi for The Winter Companies: project ownership, client liaison, revenue operations, and AI-assisted systems." />
+  <meta property="og:title" content="Ayomide Olabisi — Proof of Work" />
+  <meta property="og:description" content="I do not just manage work. I build the operating system that makes the work move." />
+  <meta property="og:type" content="website" />
+  <title>Ayomide Olabisi — Operating Proof</title>
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --paper-2: #e9e1d4;
+      --ink: #171714;
+      --ink-soft: #55524c;
+      --rule: #b7aea0;
+      --signal: #ef4b2f;
+      --acid: #d7ff45;
+      --blue: #1a58ff;
+      --white: #fffefa;
+      --shadow: 0 18px 50px rgba(42, 34, 23, .12);
+      --display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+      --body: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(23, 23, 20, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 23, 20, .035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 32px 32px;
+      font-family: var(--body);
+      line-height: 1.55;
+    }
+
+    ::selection { background: var(--acid); color: var(--ink); }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .site-frame {
+      width: min(1380px, calc(100% - 28px));
+      margin: 14px auto;
+      border: 1px solid var(--ink);
+      background: rgba(244, 239, 230, .93);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topline {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 18px;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 0 0 rgba(239, 75, 47, .55);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239,75,47,.5); }
+      70% { box-shadow: 0 0 0 9px rgba(239,75,47,0); }
+      100% { box-shadow: 0 0 0 0 rgba(239,75,47,0); }
+    }
+
+    .hero {
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(340px, .8fr);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .hero-main {
+      padding: clamp(34px, 6vw, 92px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "OPERATOR";
+      position: absolute;
+      right: -52px;
+      bottom: -62px;
+      font: 900 clamp(92px, 15vw, 220px)/.8 var(--display);
+      letter-spacing: -.08em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(23,23,20,.13);
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 12px/1 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      background: var(--acid);
+    }
+
+    h1 {
+      max-width: 920px;
+      margin: 38px 0 28px;
+      font: 900 clamp(66px, 9.3vw, 148px)/.82 var(--display);
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    h1 em {
+      color: var(--signal);
+      font-style: normal;
+    }
+
+    .hero-intro {
+      width: min(760px, 100%);
+      font-size: clamp(18px, 2vw, 27px);
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .hero-intro strong { background: linear-gradient(transparent 61%, var(--acid) 61%); }
+
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font: 700 12px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--signal); }
+    .btn.ghost { background: transparent; color: var(--ink); }
+
+    .hero-side {
+      border-left: 1px solid var(--ink);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .side-label {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      font: 700 11px/1.2 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .signal-board { padding: 24px; display: grid; gap: 14px; align-content: center; }
+
+    .signal-card {
+      border: 1px solid rgba(255,255,255,.28);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--signal);
+    }
+
+    .signal-card small {
+      display: block;
+      color: #b8b5ae;
+      font: 11px/1.3 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .signal-card strong {
+      display: block;
+      margin: 8px 0 4px;
+      font: 800 22px/1.15 var(--display);
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+    }
+
+    .side-foot {
+      border-top: 1px solid rgba(255,255,255,.25);
+      padding: 18px;
+      font: 11px/1.5 var(--mono);
+      color: #bbb7af;
+    }
+
+    .marquee {
+      border-bottom: 1px solid var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--acid);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding: 11px 0;
+      font: 800 13px/1 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      animation: scroll 25s linear infinite;
+    }
+
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    .section {
+      padding: clamp(56px, 8vw, 110px) clamp(26px, 5vw, 72px);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 38px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .section-no {
+      font: 700 12px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    h2 {
+      max-width: 980px;
+      margin: 0;
+      font: 900 clamp(42px, 6vw, 86px)/.9 var(--display);
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .role-map {
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      border: 1px solid var(--ink);
+      background: var(--white);
+    }
+
+    .role-col { padding: clamp(24px, 4vw, 52px); }
+    .role-col + .role-col { border-left: 1px solid var(--ink); }
+    .role-col h3 { margin: 0 0 24px; font: 900 28px/1 var(--display); text-transform: uppercase; }
+
+    .bridge {
+      display: grid;
+      place-items: center;
+      border-left: 1px solid var(--ink);
+      border-right: 1px solid var(--ink);
+      background: var(--signal);
+      color: white;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font: 800 11px/1 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+    .checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+    .checklist li::before { content: "↳"; color: var(--signal); font-weight: 900; }
+
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .evidence {
+      min-height: 260px;
+      border: 1px solid var(--ink);
+      background: var(--white);
+      padding: 24px;
+      position: relative;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .evidence:hover { transform: translate(-4px, -4px); box-shadow: 7px 7px 0 var(--ink); }
+    .evidence:nth-child(1) { grid-column: span 7; }
+    .evidence:nth-child(2) { grid-column: span 5; background: var(--ink); color: var(--white); }
+    .evidence:nth-child(3) { grid-column: span 4; background: var(--acid); }
+    .evidence:nth-child(4) { grid-column: span 4; }
+    .evidence:nth-child(5) { grid-column: span 4; background: var(--signal); color: var(--white); }
+    .evidence:nth-child(6) { grid-column: span 12; min-height: 210px; }
+
+    .evidence .tag {
+      display: inline-block;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      padding: 6px 8px;
+      margin-bottom: 30px;
+    }
+
+    .evidence h3 { margin: 0 0 12px; font: 900 clamp(27px, 3vw, 42px)/.95 var(--display); text-transform: uppercase; letter-spacing: -.035em; }
+    .evidence p { margin: 0; max-width: 760px; }
+    .evidence .proof { margin-top: 22px; font: 700 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+    .operator-lab {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(460px, 1.3fr);
+      gap: 0;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .lab-copy { padding: clamp(28px, 5vw, 62px); border-right: 1px solid rgba(255,255,255,.22); }
+    .lab-copy h3 { margin: 0 0 18px; font: 900 clamp(36px, 5vw, 70px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.045em; }
+    .lab-copy p { color: #c8c3bb; font-size: 18px; }
+
+    .lab-ui { padding: clamp(22px, 4vw, 46px); background: #11110f; }
+    .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+    .lab-tab {
+      border: 1px solid #4d4b45;
+      color: #c7c2ba;
+      background: transparent;
+      padding: 9px 11px;
+      cursor: pointer;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .lab-tab.active { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid #4d4b45;
+    }
+
+    .flow-step {
+      padding: 20px 14px;
+      min-height: 170px;
+      border-right: 1px solid #4d4b45;
+      position: relative;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .flow-step:last-child { border-right: 0; }
+    .flow-step small { color: #8f8a82; font: 10px/1 var(--mono); }
+    .flow-step strong { display: block; margin-top: 30px; font: 800 17px/1.05 var(--display); text-transform: uppercase; }
+    .flow-step.active { background: var(--blue); color: white; }
+    .flow-step.active small { color: #dce5ff; }
+
+    .lab-output {
+      margin-top: 16px;
+      padding: 18px;
+      border: 1px dashed #77726a;
+      min-height: 116px;
+      font: 13px/1.6 var(--mono);
+      color: #d8d2ca;
+    }
+
+    .lab-output b { color: var(--acid); }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--ink);
+      background: var(--white);
+    }
+
+    .plan-card { padding: 34px; min-height: 330px; border-right: 1px solid var(--ink); }
+    .plan-card:last-child { border-right: 0; }
+    .plan-card .day { font: 900 54px/1 var(--display); color: var(--signal); }
+    .plan-card h3 { margin: 18px 0 14px; font: 900 27px/1 var(--display); text-transform: uppercase; }
+    .plan-card p { color: var(--ink-soft); }
+
+    .measurement {
+      margin-top: 16px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      font: 700 11px/1.5 var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .final {
+      background: var(--signal);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .final h2 { max-width: 900px; }
+    .final p { max-width: 720px; font-size: 19px; }
+    .final-card { border: 1px solid white; padding: 26px; background: rgba(255,255,255,.08); }
+    .final-card a { display: block; margin-top: 12px; font: 700 13px/1.4 var(--mono); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px;
+      background: var(--ink);
+      color: #a9a49c;
+      font: 10px/1.5 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      .topline { grid-template-columns: 1fr; gap: 6px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-side { border-left: 0; border-top: 1px solid var(--ink); }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .role-map { grid-template-columns: 1fr; }
+      .bridge { writing-mode: initial; transform: none; padding: 12px; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+      .role-col + .role-col { border-left: 0; }
+      .evidence, .evidence:nth-child(n) { grid-column: span 12; }
+      .operator-lab { grid-template-columns: 1fr; }
+      .lab-copy { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.22); }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step { border-right: 0; border-bottom: 1px solid #4d4b45; min-height: auto; }
+      .plan-grid { grid-template-columns: 1fr; }
+      .plan-card { border-right: 0; border-bottom: 1px solid var(--ink); }
+      .final { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .site-frame { width: calc(100% - 12px); margin: 6px auto; }
+      h1 { font-size: 58px; }
+      .hero-main { padding: 34px 22px 70px; }
+      .section { padding: 58px 22px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="site-frame">
+    <div class="topline">
+      <div><span class="pulse"></span>Application follow-up / operating proof</div>
+      <div>Prepared for The Winter Companies</div>
+      <div>Ayomide Olabisi · 2026</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-main">
+        <span class="kicker">Project manager · client liaison · systems builder</span>
+        <h1>I make work <em>move.</em></h1>
+        <p class="hero-intro">I do not see project management as task administration. I build the <strong>operating structure</strong> that turns client conversations, data signals, developer work, and follow-up into measurable progress.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#evidence">Inspect the evidence <span>↓</span></a>
+          <a class="btn ghost" href="assets/Ayomide_Olabisi_CV.pdf" target="_blank" rel="noopener">Open tailored CV <span>↗</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Operating signals">
+        <div class="side-label">What I bring into the role</div>
+        <div class="signal-board">
+          <article class="signal-card">
+            <small>Signal 01 / client trust</small>
+            <strong>Promoted beyond the VA brief</strong>
+            <span>My responsibilities expanded into project management and client liaison because I could coordinate people, explain technical work, and follow through independently.</span>
+          </article>
+          <article class="signal-card">
+            <small>Signal 02 / commercial systems</small>
+            <strong>Pipelines, campaigns, follow-up</strong>
+            <span>Lead research, CRM workflow, Keap, EmailOctopus, customer support, partner communication, and handoff discipline.</span>
+          </article>
+          <article class="signal-card">
+            <small>Signal 03 / builder advantage</small>
+            <strong>Technical enough to unblock delivery</strong>
+            <span>I can investigate the system, build a lightweight fix, or give a developer a precise and testable brief.</span>
+          </article>
+        </div>
+        <div class="side-foot">This is a deliberately small, static demonstration. No tracking scripts, no fabricated revenue numbers, and no confidential client data.</div>
+      </aside>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">CLIENT RELATIONSHIPS → PROJECT OWNERSHIP → PIPELINE DISCIPLINE → EARLY PROBLEM DETECTION → AI WITH HUMAN REVIEW → CLIENT RELATIONSHIPS → PROJECT OWNERSHIP → PIPELINE DISCIPLINE → EARLY PROBLEM DETECTION → AI WITH HUMAN REVIEW → </div>
+    </div>
+
+    <section class="section reveal">
+      <header class="section-head">
+        <div class="section-no">01 / Role translation</div>
+        <h2>The role you described is already the intersection where I work.</h2>
+      </header>
+
+      <div class="role-map">
+        <div class="role-col">
+          <h3>The operating need</h3>
+          <ul class="checklist">
+            <li>Keep projects and meetings moving without repeated supervision.</li>
+            <li>Research prospects and maintain an accurate commercial pipeline.</li>
+            <li>Communicate confidently with clients, partners, and internal teams.</li>
+            <li>Catch slippage in activity, performance, or account status early.</li>
+            <li>Use automation and AI to increase output rather than add complexity.</li>
+          </ul>
+        </div>
+        <div class="bridge">Direct overlap</div>
+        <div class="role-col">
+          <h3>My working reality</h3>
+          <ul class="checklist">
+            <li>I coordinate clients, company leadership, and developers across active web and app work.</li>
+            <li>I have built lead-research pipelines and managed CRM and campaign workflows.</li>
+            <li>I translate non-technical requests into actionable tasks and testable outcomes.</li>
+            <li>I investigate campaign, website, support, and delivery problems instead of merely escalating them.</li>
+            <li>I use AI inside structured workflows with source checks, constraints, tests, and manual approval.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="evidence">
+      <header class="section-head">
+        <div class="section-no">02 / Evidence ledger</div>
+        <h2>Not a list of tools. A record of responsibility.</h2>
+      </header>
+
+      <div class="ledger">
+        <article class="evidence">
+          <span class="tag">PointBreak Labs</span>
+          <h3>From technical VA to project ownership</h3>
+          <p>I began with technical and administrative support. The work grew into client liaison and project-management responsibility: clarifying requests, creating tasks, coordinating developers, tracking progress, testing delivery, and keeping clients informed.</p>
+          <div class="proof">Evidence type: role progression · client communication · delivery ownership</div>
+        </article>
+
+        <article class="evidence">
+          <span class="tag">3+ active client relationships</span>
+          <h3>The trusted bridge</h3>
+          <p>I operate between business owners, client representatives, and technical contributors. That requires accuracy in both directions: protecting the client’s intent while giving the delivery team enough structure to act.</p>
+          <div class="proof">Evidence type: stakeholder trust · written communication · follow-through</div>
+        </article>
+
+        <article class="evidence">
+          <span class="tag">Invictus Fitness</span>
+          <h3>Build, manage, troubleshoot</h3>
+          <p>Website delivery and ongoing management, alongside Keap campaign work, publishing diagnosis, and technical coordination.</p>
+          <div class="proof"><a href="https://invictusfitness.com" target="_blank" rel="noopener">Public site ↗</a></div>
+        </article>
+
+        <article class="evidence">
+          <span class="tag">Revenue systems</span>
+          <h3>Lead pipelines with guardrails</h3>
+          <p>Discover, enrich, verify, and deduplicate prospect records before they enter a usable pipeline. AI accelerates classification and research; validation keeps the output commercially credible.</p>
+          <div class="proof">Tools include research systems, structured data, CRM workflows, Keap, and EmailOctopus</div>
+        </article>
+
+        <article class="evidence">
+          <span class="tag">Customer operations</span>
+          <h3>Calm under client pressure</h3>
+          <p>I support users and partners through account-verification, technical, partnership, and routing issues while preserving escalation paths for cases that require judgment.</p>
+          <div class="proof"><a href="https://standinpride.org" target="_blank" rel="noopener">Stand In Pride ↗</a></div>
+        </article>
+
+        <article class="evidence">
+          <span class="tag">Builder’s principle</span>
+          <h3>When the process is weak, I redesign the process.</h3>
+          <p>My advantage is not that I know every platform in advance. It is that I can map the intended outcome, learn the system quickly, inspect the failure point, document the logic, and build or coordinate the fix. That is how I approach websites, email infrastructure, support workflows, research pipelines, and AI-assisted operations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <header class="section-head">
+        <div class="section-no">03 / Interactive proof</div>
+        <h2>How I turn a vague signal into an accountable next action.</h2>
+      </header>
+
+      <div class="operator-lab">
+        <div class="lab-copy">
+          <h3>Harness engineering, in business language.</h3>
+          <p>A prompt produces an answer. A harness produces repeatable work. I define the desired commercial outcome, provide the right context and tools, set constraints, require evidence, test the output, and retain a human approval point before action.</p>
+          <p>Select a scenario to see the operating path change.</p>
+        </div>
+
+        <div class="lab-ui">
+          <div class="lab-tabs" role="tablist" aria-label="Operating scenarios">
+            <button class="lab-tab active" data-scenario="lead">New high-intent lead</button>
+            <button class="lab-tab" data-scenario="slip">Performance slipping</button>
+            <button class="lab-tab" data-scenario="client">Client request unclear</button>
+          </div>
+          <div class="flow" id="flow">
+            <div class="flow-step active"><small>01</small><strong>Capture signal</strong></div>
+            <div class="flow-step"><small>02</small><strong>Verify context</strong></div>
+            <div class="flow-step"><small>03</small><strong>Decide owner</strong></div>
+            <div class="flow-step"><small>04</small><strong>Set next action</strong></div>
+            <div class="flow-step"><small>05</small><strong>Measure result</strong></div>
+          </div>
+          <div class="lab-output" id="labOutput"><b>Scenario:</b> A prospect matches the target profile and shows a current buying signal. Research the account, verify the decision-maker and fit, place it in the correct pipeline stage, assign a dated next action, and measure whether it progresses to a qualified conversation.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <header class="section-head">
+        <div class="section-no">04 / First 30 days</div>
+        <h2>I would earn trust in three visible stages.</h2>
+      </header>
+
+      <div class="plan-grid">
+        <article class="plan-card">
+          <div class="day">01–07</div>
+          <h3>Map the operating truth</h3>
+          <p>Understand the businesses, pipeline stages, buyer definitions, current metrics, meeting rhythm, owner responsibilities, systems, and recurring points of friction.</p>
+          <div class="measurement">Output: one source-of-truth map, risk register, and agreed weekly scorecard.</div>
+        </article>
+        <article class="plan-card">
+          <div class="day">08–20</div>
+          <h3>Restore movement</h3>
+          <p>Clean stale records, attach owners and dates to active opportunities, prepare meeting briefs, close follow-up gaps, and establish an escalation path for blocked work.</p>
+          <div class="measurement">Output: reduced overdue actions, clearer pipeline age, and more opportunities with an explicit next step.</div>
+        </article>
+        <article class="plan-card">
+          <div class="day">21–30</div>
+          <h3>Compound the system</h3>
+          <p>Automate repetitive preparation, standardize research and meeting outputs, identify one revenue bottleneck, and propose a measurable experiment to improve it.</p>
+          <div class="measurement">Output: one working automation, one tested growth intervention, and documented operating playbooks.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section final reveal">
+      <div>
+        <div class="section-no" style="color:#fff9">05 / The proposition</div>
+        <h2>You would not be hiring a task keeper.</h2>
+        <p>You would be hiring someone who can protect client relationships, make projects legible, investigate what is not working, and build the lightweight systems that help good opportunities move faster.</p>
+      </div>
+      <aside class="final-card">
+        <strong>Ayomide Emmanuel Olabisi</strong>
+        <a href="mailto:ayortechservice@gmail.com?subject=Winter%20Companies%20application%20follow-up">ayortechservice@gmail.com</a>
+        <a href="assets/Ayomide_Olabisi_CV.pdf" target="_blank" rel="noopener">Open CV ↗</a>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Designed and built as a role-specific proof of work</span>
+      <span>Static HTML · responsive · no framework · no analytics</span>
+    </footer>
+  </main>
+
+  <script>
+    const scenarios = {
+      lead: {
+        active: 0,
+        text: '<b>Scenario:</b> A prospect matches the target profile and shows a current buying signal. Research the account, verify the decision-maker and fit, place it in the correct pipeline stage, assign a dated next action, and measure whether it progresses to a qualified conversation.'
+      },
+      slip: {
+        active: 1,
+        text: '<b>Scenario:</b> A metric has fallen below its normal range. Compare the current period with the baseline, segment by source and account, verify whether the change is real, assign the investigation, and track the recovery action against the metric.'
+      },
+      client: {
+        active: 2,
+        text: '<b>Scenario:</b> A client sends a broad request that is not yet buildable. Clarify the intended outcome, identify constraints and acceptance criteria, translate it into tasks, confirm ownership, and return with a timeline the client can understand.'
+      }
+    };
+
+    const tabs = document.querySelectorAll('.lab-tab');
+    const steps = document.querySelectorAll('.flow-step');
+    const output = document.getElementById('labOutput');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const scenario = scenarios[tab.dataset.scenario];
+        steps.forEach((step, index) => step.classList.toggle('active', index === scenario.active));
+        output.innerHTML = scenario.text;
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
